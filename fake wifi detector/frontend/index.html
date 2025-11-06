@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fake Wi‑Fi Detector</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Hero: centered, matches uploaded mockup -->
+    <div class="hero">
+      <div class="hero-inner">
+        <div class="hero-title">
+          <svg width="46" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 3C7.41 3 3.53 5.36 1 9" stroke="#60A5FA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 7C9.24 7 6.9 8.32 5.39 10.29" stroke="#60A5FA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 11a1 1 0 110-2 1 1 0 010 2z" stroke="#60A5FA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h1>WiFi Scanner</h1>
+        </div>
+        <p class="hero-sub">Simulate network detection and analyze WiFi signal strength, security protocols, and channel information.</p>
+
+        <div class="hero-action">
+          <button id="refresh" class="scan-btn">
+            <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3C7.41 3 3.53 5.36 1 9" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Scan Networks</span>
+          </button>
+        </div>
+
+        <div class="hero-wifi-illustration" aria-hidden="true">
+          <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 18.5c-.8 0-1.5.7-1.5 1.5S11.2 21.5 12 21.5s1.5-.7 1.5-1.5S12.8 18.5 12 18.5z" fill="#94A3B8"/><path d="M4.93 8.93a10.97 10.97 0 0114.14 0" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.76 11.76a7.97 7.97 0 0110.48 0" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+
+        <div class="hero-note">Click "Scan Networks" to detect available WiFi networks</div>
+      </div>
+    </div>
+
+    <!-- Existing app content (kept for full functionality) -->
+    <div class="container">
+      <div class="network-status" id="networkStatus">Scanning WiFi networks...</div>
+      
+      <div class="card" id="mainCard">
+        <div class="card-overlay" id="cardOverlay">
+          <div class="spinner"></div>
+        </div>
+        
+        <div class="row">
+          <div>
+            <div class="label">SSID</div>
+            <div id="ssid" class="value">-</div>
+          </div>
+          <div>
+            <div class="label">BSSID</div>
+            <div id="bssid" class="value">-</div>
+          </div>
+          <div>
+            <div class="label">Signal</div>
+            <div id="signal" class="value">-</div>
+          </div>
+          <div>
+            <div class="label">Auth</div>
+            <div id="auth" class="value">-</div>
+          </div>
+        </div>
+
+        <div class="risk">
+          <div class="label">Risk Score</div>
+          <div id="risk" class="risk-score">0</div>
+          <div id="riskBar" class="risk-bar">
+            <span></span>
+          </div>
+        </div>
+
+        <div class="findings">
+          <div class="label">Security Analysis</div>
+          <ul id="findings"></ul>
+        </div>
+        
+        <div class="available-networks">
+          <div class="label">Available Networks</div>
+          <ul id="networkList"></ul>
+        </div>
+
+        <div class="actions">
+          <button id="save">Save to DB</button>
+          <a id="export" href="#" download>Export CSV</a>
+          <label style="margin-left:8px;">
+            <input type="checkbox" id="autoRefresh" /> Auto‑refresh
+          </label>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <h2 style="margin-top:0;">Recent Scans</h2>
+        <div class="findings">
+          <ul id="history"></ul>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
+
